@@ -51,7 +51,6 @@ function GameInfoDetails() {
         }
         const responseData = await response.json();
     
-        console.log("Video API response:", responseData); // Debugging statement
     
         // Ensure the response is an object with the "results" array
         if (responseData.results && responseData.results.length > 0) {

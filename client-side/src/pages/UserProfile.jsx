@@ -11,13 +11,9 @@ const UserProfile = () => {
   const [expandedDescriptions, setExpandedDescriptions] = useState([]);
   const userId = localStorage.getItem("userId");
 
-  const onGameRemoved = (wishListId) => {
-    console.log(`Removing game with wishListId: ${wishListId}`);
-  };
+  const onGameRemoved = () => {};
 
-  const handleItemMoved = (wishListId) => {
-    console.log(`Item moved from wish list to owned list: ${wishListId}`);
-  };
+  const handleItemMoved = () => {};
 
   useEffect(() => {
     const authToken = localStorage.getItem("authToken");

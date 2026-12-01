@@ -28,7 +28,6 @@ const SignupPage = () => {
       });
 
       if (response.ok) {
-        console.log('Registration successful');
         alert("You have registered successful, please login!")
         navigate('/login')
       } else {
