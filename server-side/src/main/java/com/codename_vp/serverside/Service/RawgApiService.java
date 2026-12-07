@@ -132,7 +132,6 @@ public class RawgApiService {
                 game.setId(jsonNode.get("id").asLong());
                 game.setName(jsonNode.get("name").asString());
                 game.setSlug(jsonNode.get("slug").asString());
-                game.setStatus("Owned");
                 game.setOfficialSite(jsonNode.get("website").asString());
                 game.setDescription(jsonNode.get("description").asString());
                 game.setReleased(jsonNode.get("released").asString());
@@ -198,7 +197,6 @@ public class RawgApiService {
                 game.setId(jsonNode.get("id").asLong());
                 game.setName(jsonNode.get("name").asString());
                 game.setSlug(jsonNode.get("slug").asString());
-                game.setStatus("Wish");
                 game.setOfficialSite(jsonNode.get("website").asString());
                 game.setDescription(jsonNode.get("description").asString());
                 game.setReleased(jsonNode.get("released").asString());

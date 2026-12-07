@@ -124,7 +124,6 @@ class RawgApiServiceTests {
 
         assertNotNull(wishList);
         assertEquals("Test Game 990001", wishList.getGame().getName());
-        assertEquals("Wish", wishList.getGame().getStatus());
         assertEquals(2, wishList.getGame().getPlatforms().size());
         assertTrue(wishListService.isGameInWishList(userId, 990001L));
     }
