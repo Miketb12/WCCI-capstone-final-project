@@ -157,6 +157,20 @@ class RawgApiServiceTests {
     }
 
     @Test
+    void twoUsersCanKeepTheSameGameInDifferentLists() {
+        Long otherUserId = userRepo.findByUserName("def123").orElseThrow().getId();
+        expectGameDetails(990006, 2);
+
+        rawgApiService.addToWishList(990006L, userId);
+        rawgApiService.addToOwnedList(990006L, otherUserId);
+
+        assertTrue(wishListService.isGameInWishList(userId, 990006L));
+        assertFalse(ownedListService.isGameInOwnedList(userId, 990006L));
+        assertTrue(ownedListService.isGameInOwnedList(otherUserId, 990006L));
+        assertFalse(wishListService.isGameInWishList(otherUserId, 990006L));
+    }
+
+    @Test
     void missingGameAtRawgReturns404() throws Exception {
         rawg.expect(requestTo(containsString("/games/990005?key=test-key")))
                 .andRespond(withStatus(HttpStatus.NOT_FOUND));
