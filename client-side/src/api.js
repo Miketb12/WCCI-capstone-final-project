@@ -1,9 +1,10 @@
 import axios from "axios";
 import { handleUnauthorized } from "./auth";
+import { API_URL } from "./config";
 
 // One axios instance for every call to the Spring Boot server
 const api = axios.create({
-  baseURL: "http://localhost:7098",
+  baseURL: API_URL,
 });
 
 api.interceptors.request.use((config) => {
