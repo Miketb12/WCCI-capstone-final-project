@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import api from '../api';
 import { useParams } from "react-router-dom";
-import AddToListButton from "../components/AddToLisButton";
+import AddToListButton from "../components/AddToListButton";
 import './GameDetails.css';
 
 
