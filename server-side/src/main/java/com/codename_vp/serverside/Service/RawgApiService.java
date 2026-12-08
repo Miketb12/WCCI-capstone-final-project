@@ -103,7 +103,6 @@ public class RawgApiService {
         if (response.getStatusCode().is2xxSuccessful()) {
             String responseBody = response.getBody();
             if (ownedListService.isGameInOwnedList(userId, gameId)) {
-                System.out.println("The game is already in your OwnedList.");
                 return null; // You might want to return an error response here.
             } else if (wishListService.isGameInWishList(userId, gameId)) {
                 Long wishListId = wishListService.getWishListIdByGame(userId, gameId);
@@ -113,9 +112,7 @@ public class RawgApiService {
                     OwnedList ownedList = new OwnedList(user, game);
 
                     this.ownedListService.addToOwnedList(ownedList);
-                    System.out.println("You added game " + game.getName() + " to owned list ");
                     user.getOwnedLists().add(ownedList);
-                    System.out.println("The game is in your Owned List now");
                     userService.removeFromWishList(userId, wishListId);
 
                     return ownedList;
@@ -163,9 +160,7 @@ public class RawgApiService {
                 OwnedList ownedList = new OwnedList(user, game);
 
                 this.ownedListService.addToOwnedList(ownedList);
-                System.out.println("You added game " + game.getName() + " to owned list ");
                 user.getOwnedLists().add(ownedList);
-                System.out.println("The game is in your Owned List now");
 
                 return ownedList;
 
@@ -183,10 +178,8 @@ public class RawgApiService {
         if (response.getStatusCode().is2xxSuccessful()) {
             String responseBody = response.getBody();
             if (wishListService.isGameInWishList(userId, gameId)) {
-                System.out.println("The game is already in your WishList.");
                 return null; // You might want to return an error response here.
             } else if (ownedListService.isGameInOwnedList(userId, gameId)) {
-                System.out.println("The game is already in your Owned List.");
                 return null;
             }
 
@@ -229,7 +222,6 @@ public class RawgApiService {
 
                 WishList wishList = new WishList(user, game);
                 wishList.setUser(user);
-                System.out.println("Add game to " + user.getUserName() + "'s wish list!");
                 wishListRepo.save(wishList);
                 user.getWishLists().add(wishList);
 

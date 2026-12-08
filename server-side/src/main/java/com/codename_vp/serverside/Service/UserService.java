@@ -82,7 +82,6 @@ public class UserService {
 
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
-            System.out.println("remove from wishlist User Id: " + user);
 
             // Find and remove the specific WishList with the given wishListId
             user.getWishLists().removeIf(wishList -> wishList.getId().equals(wishListId));
@@ -101,7 +100,6 @@ public class UserService {
 
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
-            System.out.println("Remove Owned list ID:" + " from User Id: " + user);
 
             // Find and remove the specific WishList with the given wishListId
             user.getOwnedLists().removeIf(ownedList -> ownedList.getId().equals(ownedListId));

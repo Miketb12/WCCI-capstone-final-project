@@ -62,7 +62,6 @@ public class RawgApiController {
     public ResponseEntity<WishList> addToWishList(@PathVariable Long gameId, @RequestParam Long userId) {
         WishList wishList = rawgService.addToWishList(gameId, userId);
         if (wishList != null) {
-            System.out.println("Added game to Wish List");
             return ResponseEntity.ok(wishList);
 
         } else {
@@ -75,7 +74,6 @@ public class RawgApiController {
     public ResponseEntity<OwnedList> addToOwnList(@PathVariable Long gameId, @RequestParam Long userId) {
         OwnedList ownedList = rawgService.addToOwnedList(gameId, userId);
         if (ownedList != null) {
-            System.out.println("Added game to Owned List");
             return ResponseEntity.ok(ownedList);
 
         } else {
