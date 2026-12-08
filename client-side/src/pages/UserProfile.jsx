@@ -1,46 +1,28 @@
 import { Link } from "react-router-dom";
+import api from '../api';
 import { useState, useEffect } from "react";
 import RemoveFromWishlistButton from "../components/RemoveFromWishListButton";
 import RemoveFromOwnedListButton from "../components/RemoveFromOwnedListButton";
 import MoveToOwnedListButton from "../components/MoveToOwnedListButton";
 import "../components/Buttons.css";
-import { handleUnauthorized } from "../auth";
 
 const UserProfile = () => {
   const [user, setUser] = useState(null);
   const [expandedDescriptions, setExpandedDescriptions] = useState([]);
   const userId = localStorage.getItem("userId");
 
-  const onGameRemoved = (wishListId) => {
-    console.log(`Removing game with wishListId: ${wishListId}`);
-  };
+  const onGameRemoved = () => {};
 
-  const handleItemMoved = (wishListId) => {
-    console.log(`Item moved from wish list to owned list: ${wishListId}`);
-  };
+  const handleItemMoved = () => {};
 
   useEffect(() => {
     const authToken = localStorage.getItem("authToken");
     const localUserId = localStorage.getItem("userId");
 
     if (authToken) {
-      fetch(`http://localhost:7098/user/id/${localUserId}`, {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-        },
-      })
-        .then((response) => {
-          if (response.status === 401) {
-            handleUnauthorized();
-          }
-          if (response.ok) {
-            return response.json();
-          } else {
-            throw new Error("Failed to fetch user details");
-          }
-        })
-        .then((userData) => {
+      api
+        .get(`/user/id/${localUserId}`)
+        .then(({ data: userData }) => {
           setUser(userData);
           setExpandedDescriptions(
             new Array(
@@ -234,86 +216,3 @@ const UserProfile = () => {
 };
 
 export default UserProfile;
-
-// import { Link } from 'react-router-dom';
-// import { useState, useEffect } from 'react';
-
-// const UserProfile = () => {
-//   const [user, setUser] = useState(null);
-
-//   useEffect(() => {
-//     const authToken = localStorage.getItem('authToken');
-//     const userId = localStorage.getItem('userId');
-
-//     if (authToken) {
-//       fetch(`http://localhost:7098/user/id/${userId}`, {
-//         method: 'GET',
-//         headers: {
-//           'Authorization': `Bearer ${authToken}`,
-//         },
-//       })
-//         .then((response) => {
-//           if (response.ok) {
-//             return response.json();
-//           } else {
-//             throw new Error('Failed to fetch user details');
-//           }
-//         })
-//         .then((userData) => {
-//           setUser(userData);
-//         })
-//         .catch((error) => {
-//           console.error('Error fetching user details:', error);
-//         });
-//     }
-//   }, []);
-
-//   return (
-//     <div className="container">
-//       <h2>User Profile</h2>
-//       {user ? (
-//         <>
-//           <div className='box'>
-//             <p>User ID: {user.id}</p>
-//             <p>Username: {user.userName}</p>
-//             <p>Email: {user.email}</p>
-//           </div>
-//           <br></br>
-//           <br></br>
-//           <br></br>
-//           <h2>My Owned List</h2>
-//           {user.ownedlists ? (
-//             <div className='box'>
-//               <ul>
-//                 {user.ownedlists.map((item, index) => (
-//                   <li key={index}>{item}</li>
-//                 ))}
-//               </ul>
-//             </div>
-//           ) : (
-//             <p>No items in your owned list.</p>
-//           )}
-//           <br></br>
-//           <br></br>
-//           <br></br>
-//           <h2>My Wishlist</h2>
-//           {user.wishlists ? (
-//             <div className='box'>
-//               <ul>
-//                 {user.wishlists.map((item, index) => (
-//                   <li key={index}>{item}</li>
-//                 ))}
-//               </ul>
-//             </div>
-//           ) : (
-//             <p>No items in your wishlist.</p>
-//           )}
-//         </>
-//       ) : (
-//         <p>Loading user details...</p>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default UserProfile;
