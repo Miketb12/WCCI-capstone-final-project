@@ -162,7 +162,6 @@ const UserProfile = () => {
                           </h4>
                         </Link>
                         {/* <p>Slug: {wishListItem.game.slug}</p> */}
-                        {/* <p>Status: {wishListItem.game.status}</p> */}
                         {/* <p>Released Date: {wishListItem.game.released}</p> */}
                         <p>
                           {expandedDescriptions[index] ? (

@@ -124,7 +124,6 @@ class RawgApiServiceTests {
 
         assertNotNull(wishList);
         assertEquals("Test Game 990001", wishList.getGame().getName());
-        assertEquals("Wish", wishList.getGame().getStatus());
         assertEquals(2, wishList.getGame().getPlatforms().size());
         assertTrue(wishListService.isGameInWishList(userId, 990001L));
     }
@@ -155,6 +154,20 @@ class RawgApiServiceTests {
 
         assertNotNull(rawgApiService.addToOwnedList(990004L, userId));
         assertNull(rawgApiService.addToWishList(990004L, userId));
+    }
+
+    @Test
+    void twoUsersCanKeepTheSameGameInDifferentLists() {
+        Long otherUserId = userRepo.findByUserName("def123").orElseThrow().getId();
+        expectGameDetails(990006, 2);
+
+        rawgApiService.addToWishList(990006L, userId);
+        rawgApiService.addToOwnedList(990006L, otherUserId);
+
+        assertTrue(wishListService.isGameInWishList(userId, 990006L));
+        assertFalse(ownedListService.isGameInOwnedList(userId, 990006L));
+        assertTrue(ownedListService.isGameInOwnedList(otherUserId, 990006L));
+        assertFalse(wishListService.isGameInWishList(otherUserId, 990006L));
     }
 
     @Test

@@ -22,8 +22,6 @@ public class Game {
 
     private String genre;
 
-    private String status;
-
     private String imgUrl;
 
     private String released;
@@ -118,14 +116,6 @@ public class Game {
 
     public void setOfficialSite(String officialSite) {
         this.officialSite = officialSite;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public String getGenre() {
