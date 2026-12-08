@@ -1,6 +1,6 @@
 # Game Collector
 
-[![CI](https://github.com/Miketb12/WCCI-capstone-final-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Miketb12/WCCI-capstone-final-project/actions/workflows/ci.yml)
+[![CI](https://github.com/Miketb12/game-collector/actions/workflows/ci.yml/badge.svg)](https://github.com/Miketb12/game-collector/actions/workflows/ci.yml)
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/y0epCdja)
 
 Game Collector is a full-stack web app for tracking video games. Browse new releases and top-rated games, search the RAWG catalog of video games, and keep two personal lists: games you own and games you want.
