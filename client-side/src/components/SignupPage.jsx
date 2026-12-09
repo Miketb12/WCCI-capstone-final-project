@@ -7,14 +7,15 @@ const SignupPage = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
   const handleSignup = async () => {
+    setError('');
     try {
       // Perform client-side validation
       if (password !== confirmPassword) {
-        console.error('Passwords do not match');
-        alert('Passwords do not match');
+        setError('Passwords do not match.');
         return;
       }
 
@@ -26,15 +27,14 @@ const SignupPage = () => {
       );
 
       if (response.status >= 200 && response.status < 300) {
-        alert("You have registered successful, please login!")
-        navigate('/login')
+        // The login page shows this message above its form
+        navigate('/login', { state: { message: 'Registration successful, please log in.' } })
       } else {
-        // Handle registration failure, show error message to the user
-        console.error('Registration failed');
-        alert("registration failed! Please try again.")
+        setError('Registration failed. Please try again.')
       }
     } catch (error) {
       console.error('An error occurred during registration', error);
+      setError('Could not reach the server. Please try again.')
     }
   };
 
@@ -49,6 +49,11 @@ const SignupPage = () => {
       <br></br>
       <form className='login-form'>
       <h1>Sign Up</h1>
+      {error && (
+        <p className="form-message error" role="alert">
+          {error}
+        </p>
+      )}
       <p>Username</p>
         <input
           type="userName"
